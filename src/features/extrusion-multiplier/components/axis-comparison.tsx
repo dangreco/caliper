@@ -1,6 +1,7 @@
 import { Callout } from "~/components/ui/callout"
 import type { AxisComparison as AxisComparisonResult } from "../analyze"
-import { fmtMm, fmtSignedMm } from "../format"
+import { fmtLength, fmtSignedLength } from "../format"
+import type { LengthUnit } from "../units"
 
 /**
  * X-pair vs Y-pair wall means. A real difference here is a mechanical
@@ -8,7 +9,13 @@ import { fmtMm, fmtSignedMm } from "../format"
  * can fix, so a significant result is called out with a `Callout`, not
  * just a number in a table.
  */
-export const AxisComparison = ({ axis }: { readonly axis: AxisComparisonResult }) => {
+export const AxisComparison = ({
+  axis,
+  unit,
+}: {
+  readonly axis: AxisComparisonResult
+  readonly unit: LengthUnit
+}) => {
   if (axis.difference === null || axis.x === null || axis.y === null) return null
 
   return (
@@ -17,15 +24,15 @@ export const AxisComparison = ({ axis }: { readonly axis: AxisComparisonResult }
       <dl className="grid grid-cols-3 gap-x-3 gap-y-1 text-xs">
         <div>
           <dt className="text-2xs uppercase tracking-widest text-fg-subtle">X pair</dt>
-          <dd className="tabular-nums text-fg">{fmtMm(axis.x)}</dd>
+          <dd className="tabular-nums text-fg">{fmtLength(axis.x, unit)}</dd>
         </div>
         <div>
           <dt className="text-2xs uppercase tracking-widest text-fg-subtle">Y pair</dt>
-          <dd className="tabular-nums text-fg">{fmtMm(axis.y)}</dd>
+          <dd className="tabular-nums text-fg">{fmtLength(axis.y, unit)}</dd>
         </div>
         <div>
           <dt className="text-2xs uppercase tracking-widest text-fg-subtle">Difference</dt>
-          <dd className="tabular-nums text-fg">{fmtSignedMm(axis.difference)}</dd>
+          <dd className="tabular-nums text-fg">{fmtSignedLength(axis.difference, unit)}</dd>
         </div>
       </dl>
       {axis.significant ? (

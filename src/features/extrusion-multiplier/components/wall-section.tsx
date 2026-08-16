@@ -5,9 +5,16 @@ import { IconPlus } from "~/components/ui/icons"
 import { Panel, PanelBody, PanelHeader } from "~/components/ui/panel"
 import { cn } from "~/lib/cn"
 import type { SideAnalysis } from "../analyze"
-import { addReadingAtom, readingsAtom, removeReadingAtom, setReadingAtom } from "../atoms"
-import { fmtMm } from "../format"
+import {
+  addReadingAtom,
+  measurementUnitAtom,
+  readingsAtom,
+  removeReadingAtom,
+  setReadingAtom,
+} from "../atoms"
+import { fmtLength } from "../format"
 import type { SideAxis, SideId } from "../model"
+import { fromMm, toMm } from "../units"
 import { PasteReadings } from "./paste-readings"
 import { ReadingRow } from "./reading-row"
 
@@ -38,6 +45,7 @@ export const WallSection = ({
   readonly onDeactivate: () => void
 }) => {
   const rows = useAtomValue(readingsAtom, (r) => r[meta.id] ?? [])
+  const unit = useAtomValue(measurementUnitAtom)
   const setReading = useAtomSet(setReadingAtom)
   const addReading = useAtomSet(addReadingAtom)
   const removeReading = useAtomSet(removeReadingAtom)
@@ -93,13 +101,13 @@ export const WallSection = ({
           <div className="flex gap-1">
             <dt className="text-fg-muted">mean</dt>
             <dd className="tabular-nums">
-              {analysis.mean === null ? "\u2014" : fmtMm(analysis.mean)}
+              {analysis.mean === null ? "\u2014" : fmtLength(analysis.mean, unit)}
             </dd>
           </div>
           <div className="flex gap-1">
             <dt className="text-fg-muted">range</dt>
             <dd className="tabular-nums">
-              {analysis.range === null ? "\u2014" : fmtMm(analysis.range)}
+              {analysis.range === null ? "\u2014" : fmtLength(analysis.range, unit)}
             </dd>
           </div>
         </dl>
@@ -111,9 +119,12 @@ export const WallSection = ({
               id={readingInputId(meta.id, index)}
               wallLabel={meta.label}
               index={index}
-              value={value}
+              unit={unit}
+              value={value === null ? null : fromMm(value, unit)}
               rejected={rejectedByRow[index] ?? false}
-              onChange={(next) => setReading({ side: meta.id, index, value: next })}
+              onChange={(next) =>
+                setReading({ side: meta.id, index, value: next === null ? null : toMm(next, unit) })
+              }
               onRemove={() => removeReading({ side: meta.id, index })}
               onEnter={() => {
                 if (index === rows.length - 1 && value !== null) handleAdd()
@@ -127,7 +138,7 @@ export const WallSection = ({
             <IconPlus />
             Add reading
           </Button>
-          <PasteReadings side={meta.id} />
+          <PasteReadings side={meta.id} unit={unit} />
         </div>
       </PanelBody>
     </Panel>

@@ -9,11 +9,13 @@ import { SelectInput } from "~/components/ui/select-input"
 import {
   clearAllAtom,
   currentMultiplierAtom,
+  instrumentIdAtom,
   loadSampleAtom,
-  resolutionAtom,
   targetWidthAtom,
 } from "../atoms"
+import { fmtLength } from "../format"
 import { INSTRUMENT_PRESETS, NOZZLE_PRESETS } from "../model"
+import { fromMm } from "../units"
 
 /** How long a first "Clear" press stays armed before it silently disarms. */
 const CLEAR_CONFIRM_MS = 4000
@@ -21,7 +23,7 @@ const CLEAR_CONFIRM_MS = 4000
 export const SetupPanel = () => {
   const [currentMultiplier, setCurrentMultiplier] = useAtom(currentMultiplierAtom)
   const [targetWidth, setTargetWidth] = useAtom(targetWidthAtom)
-  const [resolution, setResolution] = useAtom(resolutionAtom)
+  const [instrumentId, setInstrumentId] = useAtom(instrumentIdAtom)
   const loadSample = useAtomSet(loadSampleAtom)
   const clearAll = useAtomSet(clearAllAtom)
 
@@ -43,8 +45,8 @@ export const SetupPanel = () => {
   }
 
   const activeInstrument =
-    INSTRUMENT_PRESETS.find((preset) => preset.resolution === resolution) ?? INSTRUMENT_PRESETS[0]
-  const isCaliper = activeInstrument.id === "digital-caliper"
+    INSTRUMENT_PRESETS.find((preset) => preset.id === instrumentId) ?? INSTRUMENT_PRESETS[0]
+  const isCaliper = activeInstrument.id.startsWith("caliper")
 
   return (
     <Panel as="section" aria-labelledby="em-setup-heading">
@@ -117,32 +119,31 @@ export const SetupPanel = () => {
         <div className="flex flex-col gap-1.5 sm:col-span-2">
           <div className="flex items-center gap-1.5">
             <span className="text-2xs uppercase tracking-widest text-fg-muted">
-              Instrument resolution
+              Measuring instrument
             </span>
-            <InfoTip label="instrument resolution">
-              Sets the precision floor built into the result — nothing measured with this
-              instrument can be trusted below its smallest division.
+            <InfoTip label="measuring instrument">
+              Picks both the precision floor built into the result and the unit wall readings
+              below are entered in — nothing measured with this instrument can be trusted below
+              its smallest division.
             </InfoTip>
           </div>
           <SelectInput
-            label="Instrument resolution"
+            label="Measuring instrument"
             hideLabel
             value={activeInstrument.id}
-            onValueChange={(id) => {
-              const preset = INSTRUMENT_PRESETS.find((p) => p.id === id)
-              if (preset) setResolution(preset.resolution)
-            }}
+            onValueChange={setInstrumentId}
             options={INSTRUMENT_PRESETS.map((preset) => ({
               value: preset.id,
-              label: preset.label,
-              hint: `${preset.resolution} mm`,
+              label: `${preset.label} (${preset.unit})`,
+              hint: `${preset.resolution} ${preset.unit}`,
             }))}
           />
           {isCaliper ? (
             <Callout level="warn" title="A digital caliper is marginal for this measurement">
-              A 0.42 mm wall is only around 40 divisions wide on a 0.01 mm caliper. A micrometer
-              (0.001 mm) is strongly preferred — treat caliper-derived results as a rough estimate
-              rather than a precise correction.
+              A {fmtLength(targetWidth, activeInstrument.unit)} wall is only around{" "}
+              {Math.round(fromMm(targetWidth, activeInstrument.unit) / activeInstrument.resolution)}{" "}
+              divisions wide on this caliper. A micrometer is strongly preferred — treat
+              caliper-derived results as a rough estimate rather than a precise correction.
             </Callout>
           ) : null}
         </div>

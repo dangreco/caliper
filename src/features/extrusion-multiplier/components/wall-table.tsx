@@ -1,13 +1,20 @@
 import { Badge } from "~/components/ui/badge"
 import type { SideAnalysis } from "../analyze"
-import { fmtMm, fmtSignedMm } from "../format"
+import { fmtLength, fmtSignedLength } from "../format"
+import { UNIT_LABEL, type LengthUnit } from "../units"
 
 const th = "px-2 py-1.5 text-2xs uppercase tracking-widest text-fg-muted"
 const td = "px-2 py-1.5 tabular-nums text-fg-muted"
 
 /** Per-wall breakdown. Horizontally scrollable so it survives a 320px viewport. */
-export const WallTable = ({ sides }: { readonly sides: ReadonlyArray<SideAnalysis> }) => (
-  <div className="overflow-x-auto border border-line">
+export const WallTable = ({
+  sides,
+  unit,
+}: {
+  readonly sides: ReadonlyArray<SideAnalysis>
+  readonly unit: LengthUnit
+}) => (
+  <div tabIndex={0} aria-label="Per-wall measurement table, scrollable" className="overflow-x-auto border border-line">
     <table className="w-full min-w-[28rem] border-collapse text-xs">
       <caption className="sr-only">Per-wall measurement summary</caption>
       <thead>
@@ -19,13 +26,13 @@ export const WallTable = ({ sides }: { readonly sides: ReadonlyArray<SideAnalysi
             n
           </th>
           <th scope="col" className={th}>
-            Mean (mm)
+            Mean ({UNIT_LABEL[unit]})
           </th>
           <th scope="col" className={th}>
-            SD (mm)
+            SD ({UNIT_LABEL[unit]})
           </th>
           <th scope="col" className={th}>
-            Deviation (mm)
+            Deviation ({UNIT_LABEL[unit]})
           </th>
         </tr>
       </thead>
@@ -39,10 +46,10 @@ export const WallTable = ({ sides }: { readonly sides: ReadonlyArray<SideAnalysi
               </span>
             </th>
             <td className={td}>{side.keptCount}</td>
-            <td className={td}>{side.mean === null ? "\u2014" : fmtMm(side.mean)}</td>
-            <td className={td}>{side.stdDev === null ? "\u2014" : fmtMm(side.stdDev)}</td>
+            <td className={td}>{side.mean === null ? "\u2014" : fmtLength(side.mean, unit)}</td>
+            <td className={td}>{side.stdDev === null ? "\u2014" : fmtLength(side.stdDev, unit)}</td>
             <td className={td}>
-              {side.deviation === null ? "\u2014" : fmtSignedMm(side.deviation)}
+              {side.deviation === null ? "\u2014" : fmtSignedLength(side.deviation, unit)}
             </td>
           </tr>
         ))}

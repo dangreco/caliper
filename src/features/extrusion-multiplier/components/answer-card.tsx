@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from "react"
 import { Button } from "~/components/ui/button"
 import type { MultiplierResult, WallEstimate } from "../analyze"
-import { fmtMm, fmtMultiplier, fmtSignedPercent } from "../format"
+import { fmtLength, fmtMultiplier, fmtSignedPercent } from "../format"
+import type { LengthUnit } from "../units"
 
 /** The headline answer: the corrected multiplier and the intervals behind it. */
 export const AnswerCard = ({
   multiplier,
   wall,
+  unit,
 }: {
   readonly multiplier: MultiplierResult
   readonly wall: WallEstimate
+  readonly unit: LengthUnit
 }) => {
   const [copied, setCopied] = useState(false)
   const timeoutRef = useRef<number | null>(null)
@@ -68,7 +71,7 @@ export const AnswerCard = ({
         <div>
           <dt className="text-2xs uppercase tracking-widest text-fg-subtle">Measured wall</dt>
           <dd className="tabular-nums text-fg">
-            {fmtMm(wall.value)} ± {fmtMm(wallHalfWidth)}
+            {fmtLength(wall.value, unit)} ± {fmtLength(wallHalfWidth, unit)}
           </dd>
         </div>
       </dl>

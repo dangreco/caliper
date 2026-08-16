@@ -36,7 +36,11 @@ export const SelectInput = <T extends string>({
       {label}
     </Field.Label>
 
-    <Select.Root value={value} onValueChange={(next) => onValueChange(next as T)}>
+    <Select.Root
+      value={value}
+      onValueChange={(next) => onValueChange(next as T)}
+      items={options.map((opt) => ({ value: opt.value, label: opt.label }))}
+    >
       <Select.Trigger className="flex h-9 w-full items-center justify-between gap-2 border border-line bg-ink-900 px-2 text-sm text-fg transition-colors hover:border-line-strong data-[popup-open]:border-amber-500 max-md:h-11">
         <Select.Value />
         <Select.Icon className="text-fg-subtle">

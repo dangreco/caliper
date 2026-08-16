@@ -1,4 +1,5 @@
 import { Schema } from "effect"
+import { toMm } from "./units"
 
 /**
  * The four vertical walls of the calibration cube, named from the printer's
@@ -87,10 +88,34 @@ export const NOZZLE_PRESETS = [
   { nozzle: 0.8, width: 0.86 },
 ] as const
 
+/**
+ * Instrument choices, one per (kind, unit) combination. `resolution` is the
+ * value shown to the user in their instrument's native unit; `resolutionMm`
+ * is the same value pre-converted to the canonical mm the analyser expects —
+ * computed once here so nothing downstream has to know a unit toggle exists.
+ */
 export const INSTRUMENT_PRESETS = [
-  { id: "micrometer", label: "Micrometer", resolution: 0.001 },
-  { id: "digital-caliper", label: "Digital caliper", resolution: 0.01 },
+  { id: "micrometer-mm", label: "Micrometer", unit: "mm", resolution: 0.001, resolutionMm: 0.001 },
+  { id: "caliper-mm", label: "Digital caliper", unit: "mm", resolution: 0.01, resolutionMm: 0.01 },
+  {
+    id: "micrometer-in",
+    label: "Micrometer",
+    unit: "in",
+    resolution: 0.0001,
+    resolutionMm: toMm(0.0001, "in"),
+  },
+  {
+    id: "caliper-in",
+    label: "Digital caliper",
+    unit: "in",
+    resolution: 0.001,
+    resolutionMm: toMm(0.001, "in"),
+  },
 ] as const
+
+export type InstrumentId = (typeof INSTRUMENT_PRESETS)[number]["id"]
+export const INSTRUMENT_IDS: ReadonlyArray<InstrumentId> = INSTRUMENT_PRESETS.map((p) => p.id)
+export const DEFAULT_INSTRUMENT_ID: InstrumentId = "micrometer-mm"
 
 export const DEFAULT_INPUT = {
   currentMultiplier: 1,

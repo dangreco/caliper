@@ -71,7 +71,7 @@ export const AppShell = ({ children }: { readonly children: React.ReactNode }) =
       </a>
 
       {/* Persistent rail — desktop only. */}
-      <div className="sticky top-0 hidden h-dvh flex-col gap-5 overflow-y-auto border-r border-line bg-ink-950 px-2 py-4 lg:flex">
+      <aside aria-label="Site" className="sticky top-0 hidden h-dvh flex-col gap-5 overflow-y-auto border-r border-line bg-ink-950 px-2 py-4 lg:flex">
         <div className="px-2">
           <Wordmark />
           <p className="mt-1 text-2xs leading-snug text-fg-subtle">
@@ -82,7 +82,7 @@ export const AppShell = ({ children }: { readonly children: React.ReactNode }) =
         </div>
         <SidebarNav />
         <SidebarFooter />
-      </div>
+      </aside>
 
       {/* Compact bar — mobile and tablet. */}
       <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-line bg-ink-950/95 px-3 backdrop-blur-sm lg:hidden">
