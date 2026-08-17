@@ -40,7 +40,7 @@ const SidebarFooter = () => (
       className="flex items-center gap-1.5 hover:text-amber-300"
     >
       <IconGitHub />
-      Source — GPL-3.0
+      Source (GPL-3.0)
     </a>
   </div>
 )
@@ -57,7 +57,7 @@ export const AppShell = ({ children }: { readonly children: React.ReactNode }) =
   const [drawerOpen, setDrawerOpen] = useState(false)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
 
-  // Close the drawer on navigation — otherwise tapping a tool leaves the
+  // Close the drawer on navigation: otherwise tapping a tool leaves the
   // overlay covering the page it just opened.
   useEffect(() => setDrawerOpen(false), [pathname])
 
@@ -70,7 +70,7 @@ export const AppShell = ({ children }: { readonly children: React.ReactNode }) =
         Skip to content
       </a>
 
-      {/* Persistent rail — desktop only. */}
+      {/* Persistent rail: desktop only. */}
       <aside aria-label="Site" className="sticky top-0 hidden h-dvh flex-col gap-5 overflow-y-auto border-r border-line bg-ink-950 px-2 py-4 lg:flex">
         <div className="px-2">
           <Wordmark />
@@ -84,7 +84,7 @@ export const AppShell = ({ children }: { readonly children: React.ReactNode }) =
         <SidebarFooter />
       </aside>
 
-      {/* Compact bar — mobile and tablet. */}
+      {/* Compact bar: mobile and tablet. */}
       <header className="sticky top-0 z-40 flex h-14 items-center gap-3 border-b border-line bg-ink-950/95 px-3 backdrop-blur-sm lg:hidden">
         <Dialog.Root open={drawerOpen} onOpenChange={setDrawerOpen} modal>
           <Dialog.Trigger

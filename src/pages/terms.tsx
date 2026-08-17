@@ -6,23 +6,22 @@ import { useDocumentTitle } from "~/lib/use-document-title"
 
 export const TermsPage = () => {
   useDocumentTitle(
-    `Terms — ${SITE_NAME}`,
+    `Terms - ${SITE_NAME}`,
     "Terms of use for Caliper: free GPL-licensed tools, provided as-is, with no warranty on the settings they suggest.",
   )
 
   return (
     <Page>
       <PageHeader
-        eyebrow="Legal"
         title="Terms of use"
-        lede="Short, headed sections instead of a wall of clauses. Section 3 is the one that actually matters — read that one."
+        lede="Short, headed sections instead of a wall of clauses. Section 3 covers accuracy and safety."
       />
       <DocumentMeta updated={POLICY_UPDATED} />
       <Prose>
         <h2>1. Acceptance</h2>
         <p>
           By using this site, you agree to these terms. If you don't agree with them, don't use
-          the site — nothing here requires you to, and the source is available under{" "}
+          the site. Nothing here requires you to, and the source is available under{" "}
           <Link to="/license">the {LICENSE} licence</Link> if you'd rather run your own copy under
           your own terms.
         </p>
@@ -31,16 +30,16 @@ export const TermsPage = () => {
         <p>
           Caliper's tools are free to use, and its source code is released under the GNU General
           Public License v3.0 or later. Per that licence, the software is provided entirely{" "}
-          <strong>as-is</strong>, with no warranty of any kind, express or implied — including no
+          <strong>as-is</strong>, with no warranty of any kind, express or implied, including no
           warranty of merchantability or fitness for a particular purpose. See{" "}
           <Link to="/license">the license page</Link> for the full text and what it means.
         </p>
 
         <h2>3. Accuracy and safety disclaimer</h2>
         <p>
-          This is the important one. Caliper's tools take measurements you supply — wall
-          thicknesses read off a caliper or micrometer, dimensions, and similar — and turn them
-          into suggested settings, such as a corrected extrusion multiplier. Those outputs are
+          Caliper's tools take measurements you supply (wall thicknesses read off a caliper or
+          micrometer, dimensions, and similar) and turn them into suggested settings, such as a
+          corrected extrusion multiplier. Those outputs are
           only as good as the numbers you put in, and they are <strong>suggestions</strong>, not
           guarantees. Before you apply a suggested value to a real print, especially an
           unattended one, you're responsible for sanity-checking it against your own judgement
@@ -71,7 +70,7 @@ export const TermsPage = () => {
 
         <h2>7. Two licences, on purpose</h2>
         <p>
-          The {LICENSE} licence governs the source code — your right to copy, study, modify, and
+          The {LICENSE} licence governs the source code: your right to copy, study, modify, and
           redistribute it. These terms govern your use of the hosted site at this URL. The two are
           independent: you can always take the code, under the licence, and run your own copy
           under whatever terms you choose for that copy.

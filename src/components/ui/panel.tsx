@@ -27,7 +27,7 @@ export const Panel = ({ as: Tag = "section", className, tone, radius, ...props }
 
 /**
  * A panel's title bar. `id` is wired to the panel's `aria-labelledby` by the
- * caller — the header renders the heading element itself so the document
+ * caller. The header renders the heading element itself so the document
  * outline stays correct.
  */
 export const PanelHeader = ({

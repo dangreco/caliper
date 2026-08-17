@@ -8,9 +8,9 @@ import { DISPLAY_DECIMALS, type LengthUnit } from "../units"
 const UNIT_NAME: Record<LengthUnit, string> = { mm: "millimetres", in: "inches" }
 
 /**
- * Step/bounds in the display unit. A 0–10 mm wall becomes 0–~0.4 in, and an
- * inch instrument's finer step (0.0001 in vs 0.001 mm) needs its own scale —
- * these are not just the mm values divided through, they're what feels right
+ * Step/bounds in the display unit. A 0-10 mm wall becomes 0-~0.4 in, and an
+ * inch instrument's finer step (0.0001 in vs 0.001 mm) needs its own scale.
+ * These are not just the mm values divided through, they're what feels right
  * to nudge with the stepper buttons in each unit.
  */
 const BOUNDS: Record<LengthUnit, { readonly step: number; readonly min: number; readonly max: number }> = {
@@ -20,7 +20,7 @@ const BOUNDS: Record<LengthUnit, { readonly step: number; readonly min: number; 
 
 /**
  * One reading in a wall's list. Rendered as a list item so the wall's
- * readings form a real `<ul>`, and identified by position — the underlying
+ * readings form a real `<ul>`, and identified by position. The underlying
  * data model is positional (`ReadingsBySide[side][index]`), not entity-based.
  * `value` and `onChange` are already in the display unit; the parent
  * converts to and from canonical mm at the boundary.

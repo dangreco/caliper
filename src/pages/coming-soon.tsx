@@ -18,7 +18,7 @@ const needsFor = (slug: string): ReadonlyArray<string> => {
   switch (slug) {
     case "max-volumetric-flow":
       return [
-        "A flow-rate ramp print — a single wall that speeds up steadily over its height.",
+        "A flow-rate ramp print: a single wall that speeds up steadily over its height.",
         "The nozzle diameter and layer height you sliced it with.",
         "The height (or time into the print) where the wall starts thinning, skipping, or ticking.",
       ]
@@ -43,12 +43,12 @@ const needsFor = (slug: string): ReadonlyArray<string> => {
     case "temperature-tower":
       return [
         "A printed temperature tower spanning your filament's rated range.",
-        "A 1–5 score per band for bridging, stringing, layer adhesion, and surface finish.",
+        "A 1-5 score per band for bridging, stringing, layer adhesion, and surface finish.",
         "The temperature step size the tower was sliced with.",
       ]
     case "first-layer":
       return [
-        "A first-layer test patch — a thin single- or few-layer square is enough.",
+        "A first-layer test patch. A thin single- or few-layer square is enough.",
         "Measured squish (actual extruded height) at several points across the patch.",
         "The first-layer height you sliced for, as a target to compare against.",
       ]
@@ -60,7 +60,7 @@ const needsFor = (slug: string): ReadonlyArray<string> => {
       ]
     case "skew":
       return [
-        "A skew calibration part — a part with a long diagonal in each plane you want to correct.",
+        "A skew calibration part with a long diagonal in each plane you want to correct.",
         "A caliper to measure each diagonal, plus the part's nominal dimensions.",
         "Which planes (XY, XZ, YZ) your printer actually exhibits skew on.",
       ]
@@ -70,7 +70,7 @@ const needsFor = (slug: string): ReadonlyArray<string> => {
 }
 
 export const ComingSoon = ({ tool }: { readonly tool: Tool }) => {
-  useDocumentTitle(`${tool.name} — ${SITE_NAME}`, tool.blurb)
+  useDocumentTitle(`${tool.name} - ${SITE_NAME}`, tool.blurb)
 
   const group = TOOL_GROUPS.find((g) => g.id === tool.group)
   const needs = needsFor(tool.slug)
@@ -91,7 +91,7 @@ export const ComingSoon = ({ tool }: { readonly tool: Tool }) => {
             {tool.blurb}. Like every tool here, it will not ask for anything exotic: you print
             one small part, take a handful of measurements with tools you probably already own,
             and type the numbers in. What comes back is a specific value to change in your
-            slicer or firmware, not a vague suggestion.
+            slicer or firmware.
           </p>
           <div>
             <h3 className="mb-2 text-2xs font-medium uppercase tracking-widest text-fg-muted">
@@ -101,7 +101,7 @@ export const ComingSoon = ({ tool }: { readonly tool: Tool }) => {
               {needs.map((need) => (
                 <li key={need} className="flex gap-2">
                   <span aria-hidden="true" className="mt-0.5 shrink-0 text-amber-400">
-                    –
+                    -
                   </span>
                   <span>{need}</span>
                 </li>
@@ -112,8 +112,8 @@ export const ComingSoon = ({ tool }: { readonly tool: Tool }) => {
       </Panel>
 
       <p className="mb-4 text-pretty text-sm leading-relaxed text-fg-muted">
-        {SITE_NAME} is {LICENSE} — nothing here ships on a schedule, and the fastest way to
-        move this tool up the list is a pull request, not a wait.
+        {SITE_NAME} is {LICENSE}. Nothing here ships on a schedule, and a pull request is the
+        fastest way to move this tool up the list.
       </p>
 
       <div className="flex flex-col flex-wrap items-start gap-3 sm:flex-row sm:items-center">
@@ -125,7 +125,7 @@ export const ComingSoon = ({ tool }: { readonly tool: Tool }) => {
             "whitespace-normal text-center",
           )}
         >
-          Try extrusion multiplier — the one that&rsquo;s finished
+          Try extrusion multiplier
         </Link>
         <a
           href={REPO_URL}

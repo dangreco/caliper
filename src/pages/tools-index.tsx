@@ -15,16 +15,15 @@ const GROUP_ICON = {
 
 export const ToolsIndexPage = () => {
   useDocumentTitle(
-    `Tools — ${SITE_NAME}`,
+    `Tools - ${SITE_NAME}`,
     "Every calibration tool in caliper, grouped by what it tunes: flow, motion, thermal, and geometry.",
   )
 
   return (
     <Page wide>
       <PageHeader
-        eyebrow="catalogue"
         title="All tools"
-        lede="One tool is finished; the rest have a page describing exactly what they will ask for and what they will return. Every slug below is a real destination, not a dead link."
+        lede="One tool is finished. The rest have a page describing what they will ask for and what they will return."
       />
 
       {TOOL_GROUPS.map((group) => {

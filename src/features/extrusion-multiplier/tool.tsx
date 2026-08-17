@@ -33,7 +33,7 @@ export const ExtrusionMultiplierTool = () => {
       <PageHeader
         eyebrow="Flow"
         title="Extrusion multiplier"
-        lede="Print a single-wall calibration cube, measure its four walls with a micrometer, and get back the extrusion multiplier that would have hit your target wall width — with an honest confidence interval, not false precision."
+        lede="Print a single-wall calibration cube, measure its four walls with a micrometer, and get back the extrusion multiplier that would have hit your target wall width, with an honest confidence interval, not false precision."
       />
 
       {hasReadings && analysis.multiplier !== null ? (

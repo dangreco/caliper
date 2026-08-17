@@ -12,7 +12,7 @@ describe("unit conversion", () => {
   })
 
   it("converts inches to mm and back", () => {
-    // A 0.4 mm wall is a real vase-mode extrusion width — the canonical round
+    // A 0.4 mm wall is a real vase-mode extrusion width: the canonical round
     // number to check the conversion doesn't drift.
     expect(toMm(1, "in")).toBeCloseTo(25.4, 10)
     expect(fromMm(25.4, "in")).toBeCloseTo(1, 10)

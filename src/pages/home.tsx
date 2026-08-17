@@ -12,7 +12,7 @@ import { useDocumentTitle } from "~/lib/use-document-title"
 const STEPS: ReadonlyArray<{ readonly title: string; readonly body: string }> = [
   {
     title: "Print",
-    body: "Slice and print the small test part the tool asks for — a cube, a tower, a calibration plate. Most take under an hour.",
+    body: "Slice and print the small test part the tool asks for: a cube, a tower, a calibration plate. Most take under an hour.",
   },
   {
     title: "Measure",
@@ -28,16 +28,15 @@ const PLANNED_TOOLS = TOOLS.filter((tool) => tool.status === "planned")
 
 export const HomePage = () => {
   useDocumentTitle(
-    `${SITE_NAME} — ${SITE_TAGLINE}`,
-    "Print a test part, measure it, and turn the numbers into the setting to change — with the uncertainty attached so you know whether the change is real.",
+    `${SITE_NAME} - ${SITE_TAGLINE}`,
+    "Print a test part, measure it, and turn the numbers into the setting to change, with the uncertainty attached so you know whether the change is real.",
   )
 
   return (
     <Page>
       <PageHeader
-        eyebrow="open source · GPL-3.0"
         title="Calibration tools that do the arithmetic for you"
-        lede="Print a test part, measure it, and this site turns those measurements into the setting to change — with the uncertainty attached, so you know whether the change is real or just noise."
+        lede="Print a test part, measure it, and get back the setting to change, plus how much to trust it."
         actions={
           <Link
             to="/tools/$slug"
@@ -137,7 +136,7 @@ export const HomePage = () => {
         </h2>
         <ul className="grid gap-2 text-sm leading-relaxed text-fg-muted sm:grid-cols-2">
           <li className="border border-line px-3 py-2.5">
-            Runs entirely in your browser — nothing you measure is ever uploaded anywhere.
+            Runs entirely in your browser. Nothing you measure is ever uploaded anywhere.
           </li>
           <li className="border border-line px-3 py-2.5">
             No accounts, no sign-in, nothing to lose if you close the tab.

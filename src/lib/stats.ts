@@ -33,7 +33,7 @@ export const median = (xs: ReadonlyArray<number>): number | null =>
 
 /**
  * Sample standard deviation (Bessel-corrected, n-1).
- * Returns null for n < 2 — a single reading has no measurable spread, and
+ * Returns null for n < 2. A single reading has no measurable spread, and
  * reporting 0 there would imply a precision we did not earn.
  */
 export const stdDev = (xs: ReadonlyArray<number>): number | null => {
@@ -60,7 +60,7 @@ export const medianAbsoluteDeviation = (
   return median(xs.map((x) => Math.abs(x - c)))
 }
 
-/** Mean absolute deviation about the median — MAD's fallback when MAD is 0. */
+/** Mean absolute deviation about the median: MAD's fallback when MAD is 0. */
 export const meanAbsoluteDeviation = (
   xs: ReadonlyArray<number>,
   center?: number,
@@ -89,16 +89,16 @@ export const tCritical95 = (df: number): number => {
 }
 
 /**
- * Iglewicz–Hoaglin modified z-score.
+ * Iglewicz-Hoaglin modified z-score.
  *
  * Uses the median and MAD rather than mean and SD so that the outlier itself
- * cannot inflate the scale it is being judged against — the exact failure mode
+ * cannot inflate the scale it is being judged against: the exact failure mode
  * of a classic z-score when one reading lands on a blob or a seam.
  *
  * Scale selection, in order:
  *   1. 1.4826 * MAD   (consistent with sigma for normal data)
  *   2. 1.2533 * MeanAD (when MAD collapses to 0, e.g. a tie-heavy sample)
- *   3. give up — every score is 0, nothing is an outlier
+ *   3. give up: every score is 0, nothing is an outlier
  */
 export const modifiedZScores = (xs: ReadonlyArray<number>): Array<number> => {
   if (xs.length === 0) return []
@@ -133,7 +133,7 @@ export interface OutlierScreen {
  * rule will happily discard a perfectly good measurement, and we would rather
  * show the user a wide confidence interval than a confidently wrong number.
  *
- * @param threshold modified z-score cutoff; 3.5 is the Iglewicz–Hoaglin default.
+ * @param threshold modified z-score cutoff; 3.5 is the Iglewicz-Hoaglin default.
  */
 export const screenOutliers = (
   xs: ReadonlyArray<number>,
@@ -150,8 +150,8 @@ export const screenOutliers = (
   }
 
   // No "too much was rejected" guard is needed. The MAD has a 50% breakdown
-  // point, so at most half the sample can score beyond any threshold >= 1 —
-  // a genuinely bimodal sample (half the readings in each cluster) simply
+  // point, so at most half the sample can score beyond any threshold >= 1.
+  // A genuinely bimodal sample (half the readings in each cluster) simply
   // produces a large scale and no rejections at all, which is the honest
   // outcome: the user sees the spread instead of half their data vanishing.
   const scores = modifiedZScores(xs)

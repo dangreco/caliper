@@ -3,8 +3,8 @@ import { DISPLAY_DECIMALS, UNIT_LABEL, fromMm, type LengthUnit } from "./units"
 /**
  * Presentation-only number formatting for the extrusion-multiplier tool.
  *
- * The analyser deals in exact floats, always in canonical millimetres —
- * nothing here should ever reach the DOM un-rounded (`0.42000000000000004`
+ * The analyser deals in exact floats, always in canonical millimetres.
+ * Nothing here should ever reach the DOM un-rounded (`0.42000000000000004`
  * is not a result, it's a bug report). The `fmtLength*` helpers additionally
  * convert from that canonical mm into whatever unit the user's instrument
  * reads in, so every call site passes a raw mm value and the current

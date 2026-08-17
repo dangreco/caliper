@@ -43,7 +43,7 @@ export interface WallEstimate {
   readonly resolutionUncertainty: number
   /** Type A and Type B combined in quadrature (GUM combined uncertainty). */
   readonly combinedUncertainty: number
-  /** Welch–Satterthwaite effective degrees of freedom. */
+  /** Welch-Satterthwaite effective degrees of freedom. */
   readonly effectiveDf: number
   readonly ci95: readonly [number, number]
   /** Half-width of the 95% interval as a fraction of the estimate. */
@@ -111,7 +111,7 @@ const THRESHOLDS = {
    *
    * Judged against the MAD of the four wall means, not their SD: with only
    * four walls a single outlier drags the mean toward itself and inflates the
-   * SD so much that its own deviation can never exceed 1.5 SD — an SD-based
+   * SD so much that its own deviation can never exceed 1.5 SD. An SD-based
    * rule is mathematically incapable of firing here.
    */
   wallOutlierZ: 3.5,
@@ -140,7 +140,7 @@ const mm = (x: number, digits = 4): string => `${x.toFixed(digits)} mm`
  *    produces one bad reading; a median-based rule removes it without letting
  *    it inflate the scale it is being judged against.
  *
- * 2. **Across walls**, the wall *means* are averaged with equal weight — not
+ * 2. **Across walls**, the wall *means* are averaged with equal weight, not
  *    all readings pooled together. The wall is the sampling unit: taking ten
  *    readings on the front and two on the back should not let the front wall
  *    dominate the answer. Equal weighting keeps the estimate centred on the
@@ -238,7 +238,7 @@ export const analyze = (input: MeasurementInput): Analysis => {
 
   const combined = Math.hypot(statisticalUncertainty, resUncertainty)
 
-  // Welch–Satterthwaite. The Type B term carries infinite df, so as resolution
+  // Welch-Satterthwaite. The Type B term carries infinite df, so as resolution
   // starts to dominate the interval, t relaxes from 3.18 toward 1.96 instead of
   // staying pinned at the tiny-sample value.
   const effectiveDf =
@@ -335,7 +335,7 @@ export const analyze = (input: MeasurementInput): Analysis => {
       level: "info",
       code: "sparse-readings",
       title: "Some walls have very few readings",
-      detail: `${thin.map((s) => s.label).join(", ")} ${thin.length === 1 ? "has" : "have"} fewer than 3 readings. Aim for 3–5 spread over the wall's height, avoiding the seam and the top two layers.`,
+      detail: `${thin.map((s) => s.label).join(", ")} ${thin.length === 1 ? "has" : "have"} fewer than 3 readings. Aim for 3-5 spread over the wall's height, avoiding the seam and the top two layers.`,
     })
   }
 
@@ -364,7 +364,7 @@ export const analyze = (input: MeasurementInput): Analysis => {
       level: "warn",
       code: "implausible-multiplier",
       title: `Suggested multiplier ${next.toFixed(3)} is outside the usual band`,
-      detail: `Most filament lands between ${emLo} and ${emHi}. Outside that, suspect a partially clogged or worn nozzle, a mis-set filament diameter, or an extruder that needs its e-steps / rotation distance calibrated first — the multiplier should not be used to paper over those.`,
+      detail: `Most filament lands between ${emLo} and ${emHi}. Outside that, suspect a partially clogged or worn nozzle, a mis-set filament diameter, or an extruder that needs its e-steps / rotation distance calibrated first. The multiplier should not be used to paper over those.`,
     })
   }
 
@@ -374,7 +374,7 @@ export const analyze = (input: MeasurementInput): Analysis => {
       level: "warn",
       code: "axis-asymmetry",
       title: `Walls differ by axis (${mm(Math.abs(difference), 3)})`,
-      detail: `Walls extruded along ${thicker} are consistently thicker than the other pair. That is a mechanical signature, not a flow one — check belt tension, frame squareness, and that nothing is dragging. A single multiplier cannot correct it.`,
+      detail: `Walls extruded along ${thicker} are consistently thicker than the other pair. That is a mechanical signature, not a flow one. Check belt tension, frame squareness, and that nothing is dragging. A single multiplier cannot correct it.`,
     })
   }
 
@@ -395,7 +395,7 @@ export const analyze = (input: MeasurementInput): Analysis => {
       code: "low-precision",
       title: `Result is ±${pct(wall.relativePrecision, 2)} at 95% confidence`,
       detail:
-        "That is wider than the ±0.75% worth acting on. More readings per wall will tighten it — the interval shrinks roughly with the square root of the count.",
+        "That is wider than the ±0.75% worth acting on. More readings per wall will tighten it. The interval shrinks roughly with the square root of the count.",
     })
   }
 

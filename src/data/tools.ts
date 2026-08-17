@@ -1,6 +1,6 @@
 /**
  * The tool catalogue. Single source of truth for sidebar order, route
- * generation, the home page index, and the "coming soon" placeholders — a tool
+ * generation, the home page index, and the "coming soon" placeholders. A tool
  * exists here or it does not exist at all.
  */
 
@@ -13,7 +13,7 @@ export interface Tool {
   readonly short: string
   readonly status: ToolStatus
   readonly group: ToolGroup
-  /** One line, sentence case, no trailing period — used in lists and meta tags. */
+  /** One line, sentence case, no trailing period: used in lists and meta tags. */
   readonly blurb: string
   /** What the tool will ask for and what it gives back. Shown on placeholders. */
   readonly detail: string
@@ -56,12 +56,19 @@ export const TOOLS: ReadonlyArray<Tool> = [
     slug: "pressure-advance",
     name: "Pressure advance",
     short: "Pressure advance",
-    status: "planned",
+    status: "ready",
     group: "motion",
-    blurb: "Read the sharpest corner off a PA tower",
+    blurb: "Generate a pattern that sweeps advance across sharp corners",
     detail:
-      "Enter the band height where corners look cleanest and get the matching pressure advance / linear advance value.",
-    keywords: ["pressure advance", "linear advance", "klipper", "marlin"],
+      "Generate G-code that steps pressure advance (or linear advance) across a row of corner patterns, with the values printed on the part, then read the best one off it.",
+    keywords: [
+      "pressure advance",
+      "linear advance",
+      "klipper",
+      "marlin",
+      "reprapfirmware",
+      "k factor",
+    ],
   },
   {
     slug: "retraction",

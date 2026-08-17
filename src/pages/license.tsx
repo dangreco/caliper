@@ -17,14 +17,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.`
 
 export const LicensePage = () => {
   useDocumentTitle(
-    `License — ${SITE_NAME}`,
+    `License - ${SITE_NAME}`,
     "Caliper is free software under the GNU GPL v3.0 or later: use it, self-host it, fork it, keep it open.",
   )
 
   return (
     <Page>
       <PageHeader
-        eyebrow="Legal"
         title="License"
         lede="Caliper is free software. This page explains what that means in plain English, then gives you the legal text that makes it so."
       />
@@ -33,17 +32,17 @@ export const LicensePage = () => {
           Caliper is licensed under the{" "}
           <strong>GNU General Public License, version 3 or later (GPL-3.0-or-later)</strong>.
           That means anyone can use it, read how it works, change it, and redistribute their
-          changes — with one condition: a distributed modified version has to stay under the same
+          changes, with one condition: a distributed modified version has to stay under the same
           licence, with its source made available to whoever receives it.
         </p>
 
         <h2>What this means for you</h2>
         <ul>
-          <li>Use it freely — run the tools here for any purpose, personal or commercial, at no cost.</li>
-          <li>Self-host it — clone the repository and run your own copy, on your own domain.</li>
-          <li>Fork it — build your own calibration tools on top of this codebase.</li>
+          <li>Use it freely: run the tools here for any purpose, personal or commercial, at no cost.</li>
+          <li>Self-host it: clone the repository and run your own copy, on your own domain.</li>
+          <li>Fork it: build your own calibration tools on top of this codebase.</li>
           <li>
-            Keep it open — if you distribute a modified version, it must stay under
+            Keep it open: if you distribute a modified version, it must stay under
             GPL-3.0-or-later with source available to recipients.
           </li>
         </ul>
@@ -84,8 +83,8 @@ export const LicensePage = () => {
           Caliper is built on open-source libraries, nearly all of them under permissive licences
           compatible with the GPL: React, TanStack Router, Effect, Base UI, three.js, and Tailwind
           CSS are each released under the MIT license. This isn't a full manifest of every
-          dependency and its exact licence — check the repository's <code>package.json</code> and
-          each package's own licence file for that — but nothing in the dependency tree is used
+          dependency and its exact licence (check the repository's <code>package.json</code> and
+          each package's own licence file for that) but nothing in the dependency tree is used
           under terms that conflict with distributing Caliper's own code under the GPL.
         </p>
       </Prose>

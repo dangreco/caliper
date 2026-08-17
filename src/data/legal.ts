@@ -13,7 +13,7 @@ export const STORAGE_KEY_PREFIX = "caliper:"
 
 /**
  * Deliberately generic. Caliper has no registered office, and is maintained
- * by volunteer contributors rather than a company — naming a specific
+ * by volunteer contributors rather than a company. Naming a specific
  * jurisdiction with no real connection to the project would be more
  * misleading than useful.
  */

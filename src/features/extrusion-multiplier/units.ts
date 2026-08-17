@@ -1,7 +1,7 @@
 /**
  * Length-unit conversion for the extrusion-multiplier tool.
  *
- * Every length value is stored and analysed canonically in millimetres —
+ * Every length value is stored and analysed canonically in millimetres.
  * `readingsAtom`, `analyze.ts`, and `stats.ts` never know a unit toggle
  * exists. Conversion happens only at the two edges: instrument presets
  * (resolution) and the reading input/display components. This keeps the
@@ -26,7 +26,7 @@ export const fromMm = (valueMm: number, unit: LengthUnit): number =>
 
 /**
  * Decimal places worth showing a reading to, given the unit's typical
- * magnitude for a sub-millimetre wall — an inch reading is ~1/25th the size
+ * magnitude for a sub-millimetre wall. An inch reading is ~1/25th the size
  * of its millimetre counterpart, so it needs an extra digit to carry the
  * same physical resolution.
  */

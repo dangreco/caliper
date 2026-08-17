@@ -15,7 +15,7 @@ const input = (
 
 const codes = (a: Analysis): Array<string> => a.diagnostics.map((d) => d.code)
 
-describe("analyze — the correction itself", () => {
+describe("analyze: the correction itself", () => {
   it("scales the multiplier by target/measured", () => {
     // Every wall reads 0.44 against a 0.42 target: the printer is over-extruding
     // by exactly 0.44/0.42, so the multiplier must come down by the same ratio.
@@ -52,7 +52,7 @@ describe("analyze — the correction itself", () => {
   })
 })
 
-describe("analyze — pooling", () => {
+describe("analyze: pooling", () => {
   it("weights each wall equally regardless of how many readings it got", () => {
     // Ten readings on one wall must not outvote the other three. Pooling every
     // reading together would give 0.4092; equal weight per wall gives 0.43.
@@ -113,7 +113,7 @@ describe("analyze — pooling", () => {
   })
 })
 
-describe("analyze — outlier screening", () => {
+describe("analyze: outlier screening", () => {
   it("drops a single wild reading once the sample is big enough to judge it", () => {
     const result = analyze(
       input({
@@ -145,7 +145,7 @@ describe("analyze — outlier screening", () => {
   })
 })
 
-describe("analyze — diagnostics", () => {
+describe("analyze: diagnostics", () => {
   it("says nothing is there yet when nothing is there yet", () => {
     const result = analyze(input({}))
     expect(result.wall).toBeNull()
@@ -222,7 +222,7 @@ describe("analyze — diagnostics", () => {
   })
 })
 
-describe("analyze — totality", () => {
+describe("analyze: totality", () => {
   it("produces finite numbers for every field on a realistic input", () => {
     const result = analyze(
       input({

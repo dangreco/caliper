@@ -77,7 +77,7 @@ export const Prose = ({
       "[&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:text-xs [&_h3]:font-semibold [&_h3]:uppercase [&_h3]:tracking-widest [&_h3]:text-fg-muted",
       "[&_p]:my-3",
       "[&_ul]:my-3 [&_ul]:list-none [&_ul]:space-y-1.5 [&_ul]:pl-0",
-      "[&_ul>li]:relative [&_ul>li]:pl-4 [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:text-amber-500 [&_ul>li]:before:content-['—']",
+      "[&_ul>li]:relative [&_ul>li]:pl-4 [&_ul>li]:before:absolute [&_ul>li]:before:left-0 [&_ul>li]:before:text-amber-500 [&_ul>li]:before:content-['-']",
       "[&_ol]:my-3 [&_ol]:list-decimal [&_ol]:space-y-1.5 [&_ol]:pl-5 [&_ol]:marker:text-amber-500",
       "[&_a]:text-amber-300 [&_a]:underline [&_a]:decoration-amber-700 [&_a]:underline-offset-2 hover:[&_a]:decoration-amber-300",
       "[&_strong]:font-semibold [&_strong]:text-fg",

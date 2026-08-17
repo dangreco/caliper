@@ -46,10 +46,10 @@ export const WallTable = ({
               </span>
             </th>
             <td className={td}>{side.keptCount}</td>
-            <td className={td}>{side.mean === null ? "\u2014" : fmtLength(side.mean, unit)}</td>
-            <td className={td}>{side.stdDev === null ? "\u2014" : fmtLength(side.stdDev, unit)}</td>
+            <td className={td}>{side.mean === null ? "n/a" : fmtLength(side.mean, unit)}</td>
+            <td className={td}>{side.stdDev === null ? "n/a" : fmtLength(side.stdDev, unit)}</td>
             <td className={td}>
-              {side.deviation === null ? "\u2014" : fmtSignedLength(side.deviation, unit)}
+              {side.deviation === null ? "n/a" : fmtSignedLength(side.deviation, unit)}
             </td>
           </tr>
         ))}

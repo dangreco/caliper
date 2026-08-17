@@ -5,13 +5,13 @@ import { useDocumentTitle } from "~/lib/use-document-title"
 
 export const AboutPage = () => {
   useDocumentTitle(
-    `About — ${SITE_NAME}`,
+    `About - ${SITE_NAME}`,
     "Why Caliper exists: measurement and statistics instead of eyeballed test cubes and forum folklore.",
   )
 
   return (
     <Page>
-      <PageHeader eyebrow="About" title={`About ${SITE_NAME}`} />
+      <PageHeader title={`About ${SITE_NAME}`} />
       <Prose>
         <h2>Why this exists</h2>
         <p>
@@ -20,14 +20,14 @@ export const AboutPage = () => {
           okay?", rules of thumb copied from one printer to the next regardless of nozzle,
           filament, or how worn the nozzle actually is. None of that is measurement. Caliper
           starts from the idea that if you already own a caliper or a micrometer, you can get a
-          real number instead of a vibe: measure a few walls, and let statistics tell you not
-          just what to change, but how much to trust that answer.
+          real number instead of a vibe: measure a few walls, and let statistics tell you what to
+          change and how much to trust that answer.
         </p>
 
         <h2>What it deliberately doesn't do</h2>
         <p>
           No accounts, because there's nothing to save server-side. No cloud sync, because your
-          printer and your calipers both live on your desk — the numbers should stay there too.
+          printer and your calipers both live on your desk, and the numbers should stay there too.
           No telemetry, no analytics, no tracking of any kind. See the{" "}
           <Link to="/privacy">privacy policy</Link> for the specifics.
         </p>
@@ -38,11 +38,10 @@ export const AboutPage = () => {
           a small vase-mode cube and enter the readings. Caliper screens each wall's readings for
           outliers and takes a robust per-wall average rather than trusting any single reading,
           then weights all four walls equally so no one side of the cube can dominate the result.
-          From there it builds a 95% confidence interval around the corrected multiplier — one
-          that widens with how much your readings actually varied, and that never claims more
-          precision than your measuring instrument's own resolution supports. The result is a
-          number plus an honest sense of how tight that number really is, not a false promise of
-          exactness.
+          From there it builds a 95% confidence interval around the corrected multiplier. The
+          interval widens with how much your readings actually varied, and it never claims more
+          precision than your measuring instrument's own resolution supports. You get a number and
+          an honest sense of how tight it is.
         </p>
 
         <h2>Contribute</h2>

@@ -38,7 +38,7 @@ export const AxisComparison = ({
       {axis.significant ? (
         <Callout level="warn" title="Walls differ by axis, not by flow">
           The X-moving and Y-moving wall pairs disagree by more than measurement noise explains.
-          That is a mechanical signature — belt tension, frame squareness, a dragging axis — not
+          That is a mechanical signature (belt tension, frame squareness, a dragging axis) not
           an extrusion one. A single multiplier cannot correct for it.
         </Callout>
       ) : null}

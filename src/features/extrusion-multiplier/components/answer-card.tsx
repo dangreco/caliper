@@ -31,7 +31,7 @@ export const AnswerCard = ({
       if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current)
       timeoutRef.current = window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      /* clipboard access denied — the value is still readable on screen */
+      /* clipboard access denied. The value is still readable on screen */
     }
   }
 
@@ -65,7 +65,7 @@ export const AnswerCard = ({
         <div>
           <dt className="text-2xs uppercase tracking-widest text-fg-subtle">95% CI, multiplier</dt>
           <dd className="tabular-nums text-fg">
-            {fmtMultiplier(multiplier.ci95[0])} – {fmtMultiplier(multiplier.ci95[1])}
+            {fmtMultiplier(multiplier.ci95[0])} - {fmtMultiplier(multiplier.ci95[1])}
           </dd>
         </div>
         <div>

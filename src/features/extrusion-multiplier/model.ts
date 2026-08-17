@@ -44,7 +44,7 @@ export const Reading = Schema.Number.pipe(
     message: () => "a wall thickness reading must be greater than 0 mm",
   }),
   Schema.lessThanOrEqualTo(10, {
-    message: () => "readings above 10 mm are not a single vase-mode wall — check your units",
+    message: () => "readings above 10 mm are not a single vase-mode wall. Check your units",
   }),
 )
 
@@ -91,7 +91,7 @@ export const NOZZLE_PRESETS = [
 /**
  * Instrument choices, one per (kind, unit) combination. `resolution` is the
  * value shown to the user in their instrument's native unit; `resolutionMm`
- * is the same value pre-converted to the canonical mm the analyser expects —
+ * is the same value pre-converted to the canonical mm the analyser expects,
  * computed once here so nothing downstream has to know a unit toggle exists.
  */
 export const INSTRUMENT_PRESETS = [

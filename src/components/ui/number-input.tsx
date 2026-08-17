@@ -37,7 +37,7 @@ export interface NumberInputProps {
  * A labelled numeric input.
  *
  * Wraps Base UI's `NumberField` inside a `Field` so the label, description and
- * validity message are associated with the control automatically — no manual
+ * validity message are associated with the control automatically: no manual
  * `htmlFor`/`aria-describedby` bookkeeping to get out of sync.
  *
  * The stepper buttons stay visible rather than appearing on hover: they are the

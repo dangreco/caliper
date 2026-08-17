@@ -117,7 +117,7 @@ export const IconGitHub = (p: IconProps) => (
   </Icon>
 )
 
-/* Tool-group glyphs — each reads as a schematic of what the tool measures. */
+/* Tool-group glyphs: each reads as a schematic of what the tool measures. */
 
 export const IconFlow = (p: IconProps) => (
   <Icon {...p}>

@@ -4,7 +4,7 @@ import { cn } from "~/lib/cn"
 import { CUBE_SIZE_MM, SIDES, sideMeta, type SideId } from "~/features/extrusion-multiplier/model"
 
 /* -------------------------------------------------------------------------- *
- * Palette — pulled straight from the `@theme` tokens in styles.css so the
+ * Palette: pulled straight from the `@theme` tokens in styles.css so the
  * WebGL scene stays in lockstep with the rest of the terminal aesthetic.
  * -------------------------------------------------------------------------- */
 
@@ -19,7 +19,7 @@ const AMBER_300 = 0xeeae3f // "you are here" accent
  * -------------------------------------------------------------------------- */
 
 const HALF = CUBE_SIZE_MM / 2
-const WALL_T = 2.2 // exaggerated wall thickness — a real vase wall is <1mm and unreadable at this scale
+const WALL_T = 2.2 // exaggerated wall thickness: a real vase wall is <1mm and unreadable at this scale
 const BOTTOM_T = 1.2
 const RIM_Y = HALF
 
@@ -44,11 +44,11 @@ const THIMBLE_RADIUS = 2.3
 const THIMBLE_LEN = 3.2
 const THIMBLE_TURNS = 3
 
-const WALL_DURATION_MS = 3000 // per-wall dwell, within the 2.5–3.5s target
+const WALL_DURATION_MS = 3000 // per-wall dwell, within the 2.5-3.5s target
 const MEASURE_BEAT_MS = WALL_DURATION_MS
 const ANGLE_DURATION_MS = 900
 
-const PROCEDURE_TEXT = `Diagram of a micrometer measuring wall thickness on a ${CUBE_SIZE_MM}mm vase-mode calibration cube. The frame is zeroed, then the spindle closes onto each of the four walls in turn — front, right, back, left — holding briefly at each reading before opening and moving to the next wall. Comparing opposite walls on the same axis isolates flow multiplier from machine-specific effects such as belt tension or a dragging axis.`
+const PROCEDURE_TEXT = `Diagram of a micrometer measuring wall thickness on a ${CUBE_SIZE_MM}mm vase-mode calibration cube. The frame is zeroed, then the spindle closes onto each of the four walls in turn (front, right, back, left) holding briefly at each reading before opening and moving to the next wall. Comparing opposite walls on the same axis isolates flow multiplier from machine-specific effects such as belt tension or a dragging axis.`
 
 /* -------------------------------------------------------------------------- *
  * Small math helpers
@@ -361,7 +361,7 @@ export const MeasurementScene = ({
       renderer.render(scene, camera)
     }
 
-    /** Settles the rig/micrometer at the current target with no easing — used for the static (reduced-motion) view. */
+    /** Settles the rig/micrometer at the current target with no easing, used for the static (reduced-motion) view. */
     const renderStatic = (): void => {
       const target = activeSideRef.current ?? currentSideIdRef.current
       if (target !== currentSideIdRef.current) {
@@ -464,7 +464,7 @@ export const MeasurementScene = ({
       renderer.dispose()
       renderer.forceContextLoss()
       // We own the canvas (created in this effect), so removing it here is
-      // safe — React never learns about it.
+      // safe. React never learns about it.
       canvas.remove()
       loopControlsRef.current = null
     }

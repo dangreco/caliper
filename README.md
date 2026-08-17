@@ -4,7 +4,7 @@
 
 Open-source calibration tools for FDM 3D printers. You print a small test
 part, measure it with instruments you already own, and the site turns those
-measurements into the setting to change — with an honest uncertainty
+measurements into the setting to change, with an honest uncertainty
 attached, so you know whether the change is real or just noise.
 
 Everything runs client-side. No accounts, no analytics, no server-side
@@ -33,14 +33,14 @@ leave your device.
 2. Measure each of the four walls with a micrometer, away from the seam,
    taking as many readings per wall as you like.
 3. Readings on each wall are screened with a **median/MAD modified z-score**
-   (Iglewicz–Hoaglin), so one bad measurement cannot quietly skew the
-   average — and it cannot inflate the scale it is judged against.
+   (Iglewicz-Hoaglin), so one bad measurement cannot quietly skew the
+   average, and it cannot inflate the scale it is judged against.
 4. Wall **means are pooled with equal weight per wall**: ten readings on the
-   front wall do not outvote the other three, because the wall — not the
-   reading — is the sampling unit.
+   front wall do not outvote the other three, because the wall, not the
+   reading, is the sampling unit.
 5. The pooled estimate carries a **95 % confidence interval** that combines
    between-wall spread (Type A) with the instrument's quantisation floor
-   (Type B, `resolution / √12`) and uses Welch–Satterthwaite effective
+   (Type B, `resolution / √12`) and uses Welch-Satterthwaite effective
    degrees of freedom. Four identical readings still report a finite
    interval.
 6. The correction is `EM_new = EM_old × W_target / W_measured`, inverted on
@@ -52,13 +52,33 @@ consistent difference between the two wall pairs points at the machine
 
 ## Development
 
+**With Nix** (recommended; pins Node 22, wires up the git pre-commit hooks,
+and installs dependencies on first entry):
+
 ```sh
-npm install
+nix develop
+```
+
+direnv users can `echo "use flake" > .envrc && direnv allow` instead; the
+`.envrc` is deliberately untracked.
+
+**Without Nix** (Node.js >= 22.12):
+
+```sh
+npm ci
 npm run dev        # vite dev server
 npm run test       # vitest
 npm run typecheck  # tsc --noEmit
 npm run build      # typecheck + production build
 ```
+
+### Git hooks
+
+Entering the dev shell installs pre-commit hooks via
+[pre-commit-hooks.nix](https://github.com/cachix/pre-commit-hooks.nix):
+whitespace and merge-conflict hygiene on every commit, plus `tsc --noEmit`
+and the vitest suite whenever TypeScript files are staged. `nix flake check`
+runs the hygiene-only set over the whole tree, so it doubles as a CI gate.
 
 ### Stack
 
@@ -69,6 +89,21 @@ npm run build      # typecheck + production build
 - Tailwind CSS 4 (CSS-first tokens) + CVA
 - three.js for the measurement diagram
 - Vitest
+
+### Deploying
+
+The site is a static SPA with client-side routing and no server. Vercel needs
+only the catch-all rewrite to `index.html` that `vercel.json` already
+provides, so deep links such as `/tools/extrusion-multiplier` resolve
+directly:
+
+- Framework preset: Vite (auto-detected). Install `npm ci`, build
+  `npm run build`, output directory `dist`.
+- Node version comes from `.nvmrc` (22).
+- CLI deploy: `npx vercel --prod`.
+
+Self-hosting elsewhere works the same way: serve `dist/` and fall back to
+`index.html` for unknown paths.
 
 ## Contributing
 

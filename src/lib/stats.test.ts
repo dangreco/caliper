@@ -72,7 +72,7 @@ describe("screenOutliers", () => {
   })
 
   it("leaves a bimodal sample intact instead of deleting half of it", () => {
-    // Two clusters is not "good data with outliers" — it is a measurement that
+    // Two clusters is not "good data with outliers". It is a measurement that
     // went wrong. The MAD's 50% breakdown point means the scale simply grows
     // and nothing is dropped, so the user sees the spread.
     const screen = screenOutliers([1, 1, 1, 9, 9, 9, 9])

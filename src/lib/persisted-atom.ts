@@ -55,7 +55,7 @@ export const persistedAtom = <A, I>(
     try {
       store.setItem(storageKey, JSON.stringify(encoded.right))
     } catch {
-      /* quota exceeded — the in-memory value is still correct */
+      /* quota exceeded. The in-memory value is still correct */
     }
   }
 

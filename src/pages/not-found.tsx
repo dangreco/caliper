@@ -7,11 +7,11 @@ import { useDocumentTitle } from "~/lib/use-document-title"
 
 /**
  * Doubles as the router's `notFoundComponent` and as the fallback
- * `ToolRoutePage` renders for an unrecognised tool slug — so it must never
+ * `ToolRoutePage` renders for an unrecognised tool slug, so it must never
  * assume it was reached through a matched route.
  */
 export const NotFoundPage = () => {
-  useDocumentTitle(`Not found — ${SITE_NAME}`, "This page doesn't exist.")
+  useDocumentTitle(`Not found - ${SITE_NAME}`, "This page doesn't exist.")
 
   return (
     <Page>
@@ -58,7 +58,7 @@ export const NotFoundPage = () => {
               >
                 {tool.name}
               </Link>
-              <span className="text-fg-subtle"> — {tool.blurb}</span>
+              <span className="text-fg-subtle">: {tool.blurb}</span>
             </li>
           ))}
         </ul>

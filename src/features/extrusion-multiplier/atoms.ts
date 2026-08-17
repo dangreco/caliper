@@ -15,7 +15,7 @@ import { toMm, type LengthUnit } from "./units"
 
 /**
  * A single row in a wall's reading list. `null` is a row the user has opened
- * but not filled in yet — distinct from "no row", so focus and row order stay
+ * but not filled in yet, distinct from "no row", so focus and row order stay
  * stable while typing.
  */
 export type ReadingRow = number | null
@@ -51,7 +51,7 @@ export const targetWidthAtom = persistedAtom(
 )
 
 /**
- * Which physical instrument the readings came from — combines a precision
+ * Which physical instrument the readings came from: combines a precision
  * class (micrometer/caliper) with a unit (mm/in) into one choice, since
  * that's how the instrument actually exists in the world: nobody owns a
  * unit-agnostic micrometer. Everything derived from it below stays in sync.
@@ -73,7 +73,7 @@ export const activeInstrumentAtom = Atom.readable<(typeof INSTRUMENT_PRESETS)[nu
   return INSTRUMENT_PRESETS.find((preset) => preset.id === id) ?? INSTRUMENT_PRESETS[0]
 })
 
-/** The unit readings are entered and displayed in — follows the instrument. */
+/** The unit readings are entered and displayed in: follows the instrument. */
 export const measurementUnitAtom = Atom.readable<LengthUnit>(
   (get) => get(activeInstrumentAtom).unit,
 )
@@ -86,7 +86,7 @@ export const resolutionMmAtom = Atom.readable<number>(
 /**
  * The validated shape handed to the analyser: empty rows dropped, readings
  * outside physical plausibility ignored rather than allowed to poison an
- * average while someone is mid-keystroke. Always in canonical mm — the
+ * average while someone is mid-keystroke. Always in canonical mm. The
  * analyser never sees the unit toggle.
  */
 export const measurementInputAtom = Atom.readable<MeasurementInput>((get) => {
@@ -107,7 +107,7 @@ export const measurementInputAtom = Atom.readable<MeasurementInput>((get) => {
 
 export const analysisAtom = Atom.readable<Analysis>((get) => analyze(get(measurementInputAtom)))
 
-/** True once anything at all has been typed — drives the empty state. */
+/** True once anything at all has been typed: drives the empty state. */
 export const hasReadingsAtom = Atom.readable<boolean>((get) =>
   SIDE_IDS.some((id) => (get(readingsAtom)[id] ?? []).some((r) => r !== null)),
 )
@@ -165,8 +165,8 @@ export const removeReadingAtom = Atom.writable<ReadingsBySide, {
  * Accepts whatever a user pastes out of a spreadsheet or a notes app:
  * comma, tab, space, semicolon or newline separated, with or without a
  * trailing unit suffix (`mm`, `in`, or a bare `"`). Values are interpreted
- * in `unit` and converted to canonical mm before the plausibility filter —
- * the 0–10 mm bound applies regardless of what the user typed in. Anything
+ * in `unit` and converted to canonical mm before the plausibility filter.
+ * The 0-10 mm bound applies regardless of what the user typed in. Anything
  * unparseable is dropped silently: the values that did land are visible in
  * the list, which is better feedback than an error.
  */

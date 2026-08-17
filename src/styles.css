@@ -15,7 +15,7 @@
   --font-sans: var(--font-mono);
   --default-font-family: var(--font-mono);
 
-  /* Ground / surfaces — each step is a real elevation, not decoration. */
+  /* Ground / surfaces: each step is a real elevation, not decoration. */
   --color-ink-950: #070707;
   --color-ink-900: #0a0a0a;
   --color-ink-850: #101010;
@@ -33,7 +33,7 @@
   --color-ink-100: #b8b3a9;
   --color-ink-50: #e7e3db;
 
-  /* Accent — dark yellow / burnt amber. */
+  /* Accent: dark yellow / burnt amber. */
   --color-amber-50: #fdf1d8;
   --color-amber-100: #f8dda6;
   --color-amber-200: #f3c46d;
@@ -50,7 +50,7 @@
   --color-warn: #d9911c;
   --color-ok: #5aa469;
 
-  /* Semantic aliases — components reference these, never raw ramps. */
+  /* Semantic aliases: components reference these, never raw ramps. */
   --color-canvas: var(--color-ink-900);
   --color-surface: var(--color-ink-850);
   --color-raised: var(--color-ink-800);

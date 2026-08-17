@@ -27,7 +27,7 @@ interface WallMeta {
 
 /**
  * A row's DOM id, shared between the row that owns it and the focus lookup
- * that runs after Enter appends a new one — the two MUST stay in lockstep.
+ * that runs after Enter appends a new one. The two MUST stay in lockstep.
  */
 const readingInputId = (side: SideId, index: number): string => `em-reading-${side}-${index}`
 
@@ -101,13 +101,13 @@ export const WallSection = ({
           <div className="flex gap-1">
             <dt className="text-fg-muted">mean</dt>
             <dd className="tabular-nums">
-              {analysis.mean === null ? "\u2014" : fmtLength(analysis.mean, unit)}
+              {analysis.mean === null ? "n/a" : fmtLength(analysis.mean, unit)}
             </dd>
           </div>
           <div className="flex gap-1">
             <dt className="text-fg-muted">range</dt>
             <dd className="tabular-nums">
-              {analysis.range === null ? "\u2014" : fmtLength(analysis.range, unit)}
+              {analysis.range === null ? "n/a" : fmtLength(analysis.range, unit)}
             </dd>
           </div>
         </dl>

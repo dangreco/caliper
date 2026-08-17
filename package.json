@@ -5,6 +5,9 @@
   "type": "module",
   "license": "GPL-3.0-or-later",
   "description": "Open-source 3D printing calibration tools.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

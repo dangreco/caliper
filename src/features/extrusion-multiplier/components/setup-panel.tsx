@@ -85,7 +85,7 @@ export const SetupPanel = () => {
               <span className="normal-case tracking-normal text-fg-subtle">(mm)</span>
             </span>
             <InfoTip label="target extrusion width">
-              This must be the wall width the slicer actually used to print the vase-mode cube —
+              This must be the wall width the slicer actually used to print the vase-mode cube,
               typically a little above the nozzle diameter, never the nozzle diameter itself.
             </InfoTip>
           </div>
@@ -123,7 +123,7 @@ export const SetupPanel = () => {
             </span>
             <InfoTip label="measuring instrument">
               Picks both the precision floor built into the result and the unit wall readings
-              below are entered in — nothing measured with this instrument can be trusted below
+              below are entered in. Nothing measured with this instrument can be trusted below
               its smallest division.
             </InfoTip>
           </div>
@@ -142,7 +142,7 @@ export const SetupPanel = () => {
             <Callout level="warn" title="A digital caliper is marginal for this measurement">
               A {fmtLength(targetWidth, activeInstrument.unit)} wall is only around{" "}
               {Math.round(fromMm(targetWidth, activeInstrument.unit) / activeInstrument.resolution)}{" "}
-              divisions wide on this caliper. A micrometer is strongly preferred — treat
+              divisions wide on this caliper. A micrometer is strongly preferred. Treat
               caliper-derived results as a rough estimate rather than a precise correction.
             </Callout>
           ) : null}

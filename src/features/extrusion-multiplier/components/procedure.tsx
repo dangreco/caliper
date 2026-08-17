@@ -22,7 +22,7 @@ export const Procedure = ({ activeSide }: { readonly activeSide: SideId | null }
         <li>
           <strong className="text-fg">Slice a {CUBE_SIZE_MM} mm cube</strong> in vase mode
           (spiralise the outer contour): single wall, 0 top layers, 0% infill, and no brim
-          overlapping the walls. Write down the extrusion multiplier you sliced it at — the
+          overlapping the walls. Write down the extrusion multiplier you sliced it at. The
           correction below is relative to that number.
         </li>
         <li>
